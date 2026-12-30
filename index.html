@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>DocChat</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- LOGIN SCREEN -->
+  <div id="login-screen">
+    <div class="login-box">
+      <img src="logo.png" class="login-logo" />
+      <h2>DocChat</h2>
+      <p class="login-sub">Login with your company email</p>
+      <input id="username" type="email" placeholder="Email (@gmail.com)" />
+      <input id="password" type="password" placeholder="Password" />
+      <button class="login-btn" onclick="login()">Login</button>
+      <p class ="login-hint">Forgot password? Contact your administrator.</p>
+      <p id="login-error"></p>
+      <!-- ADMIN BUTTON -->
+      <div style="margin-top:10px; text-align:right;">
+         <a href="admin.html" style="font-size:11px; color:#999; text-decoration:none;">🔒 Login as Admin</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHAT SCREEN (hidden until login) -->
+  <div id="chat-screen" style="display:none;">
+
+    <div class="sidebar">
+      <img src="logo.png" class="logo" />
+      <button class="new-chat-btn" onclick="newChat()">+ New Chat</button>
+      <p class="section-label">PREVIOUS CHATS</p>
+      <div id="doc-list"></div>
+      <div class="logout-area">
+        <span id="logged-in-user"></span>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+      </div>
+    </div>
+
+    <div class="main">
+      <div class="header">
+        <span>Ask your documents</span>
+        <span class="status"><span class="dot"></span> Ready</span>
+      </div>
+
+      <div class="messages" id="messages">
+        <div class="welcome" id="welcome">
+          <h2>DocChat</h2>
+          <p>Documents are loaded. Ask anything about them.</p>
+        </div>
+      </div>
+
+      <div class="input-area">
+        <textarea id="question-input" placeholder="Ask a question..."></textarea>
+        <button id="send-btn" onclick="sendMessage()">Send</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

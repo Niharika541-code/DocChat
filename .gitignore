@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Database and local data
+chromadb_store/
+*.db
+
+# Sensitive documents
+sample/
+uploads/
+
+# IDE
+.vscode/
